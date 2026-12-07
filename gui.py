@@ -1,4 +1,6 @@
 import tkinter as tk
+from tkinter import ttk, messagebox
+
 
 class StudentManagementGUI():
     def __init__(self,system):
@@ -41,7 +43,7 @@ class StudentManagementGUI():
         self.search_page = tk.Frame(self.main_frame, bg="#F1F5F9")
         self.search_page.place(relx=0, rely=0, relwidth=1, relheight=1)
 
-
+        # DASHBOARD LAYOUT
         # Card Frame
         self.cards_frame = tk.Frame(self.dashboard_page, bg="#F1F5F9")
         self.cards_frame.pack(anchor="center", padx=10, pady=10)
@@ -76,13 +78,14 @@ class StudentManagementGUI():
         self.quick_actions_frame = tk.Frame(self.dashboard_page, bg="#F1F5F9")
         self.quick_actions_frame.pack(anchor="w", padx=30)
 
-        # Quick Action: Add Student
-        self.quick_add_student_button = tk.Button(self.quick_actions_frame, text="Add Student", bg="#172554", fg="#FFFFFF", font=("Arial", 12, "bold"), relief="flat",activebackground="#CFE3F1", activeforeground="#172554",cursor="hand2", width=20, height=2,command=lambda: self.show_page(self.add_page))
-        self.quick_add_student_button.pack(side="left", padx=5)
-
         # Quick Action: Manage Student
         self.quick_manage_student_button = tk.Button(self.quick_actions_frame, text="Manage Students", bg="#172554",fg="#FFFFFF", font=("Arial", 12, "bold"), relief="flat",activebackground="#CFE3F1", activeforeground="#172554",cursor="hand2", width=20, height=2,command=lambda: self.show_page(self.manage_page))
         self.quick_manage_student_button.pack(side="left", padx=5)
+
+
+        # Quick Action: Add Student
+        self.quick_add_student_button = tk.Button(self.quick_actions_frame, text="Add Student", bg="#172554", fg="#FFFFFF", font=("Arial", 12, "bold"), relief="flat",activebackground="#CFE3F1", activeforeground="#172554",cursor="hand2", width=20, height=2,command=lambda: self.show_page(self.add_page))
+        self.quick_add_student_button.pack(side="left", padx=5)
 
         # Quick Action: Search Student
         self.quick_search_student_button = tk.Button(self.quick_actions_frame, text="Search Students", bg="#172554",fg="#FFFFFF", font=("Arial", 12, "bold"), relief="flat",activebackground="#CFE3F1", activeforeground="#172554",cursor="hand2", width=20, height=2,command=lambda: self.show_page(self.search_page))
@@ -91,6 +94,57 @@ class StudentManagementGUI():
         tk.Label(self.total_departments_number_card, text="TOTAL DEPARTMENTS ", bg="#FFFFFF", fg="#64748B",font=("Arial", 11, "bold")).pack(pady=(20, 5))
 
         tk.Label(self.total_departments_number_card, text=str(self.get_total_departments()), bg="#FFFFFF", fg="#172554", font=("Arial", 28, "bold")).pack()
+
+        # MANAGE PAGE LAYOUT
+        # Heading
+        self.manage_heading = tk.Label(
+            self.manage_page,
+            text="Manage Students",
+            font=("Arial", 24, "bold"),
+            fg="#172554",
+            bg="#F1F5F9"
+        )
+        self.manage_heading.pack(anchor="w", padx=30, pady=30)
+
+        # Table Frame
+        self.table_frame = tk.Frame(self.manage_page, bg="#FFFFFF")
+        self.table_frame.pack(fill="both", expand=True, padx=30, pady=10)
+
+        # Student Table
+        self.student_table = ttk.Treeview(self.table_frame,columns=("ID", "Name", "Age", "Department", "Marks"),show="headings")
+        self.student_table.pack(fill="both", expand=True)
+
+        self.student_table.heading("ID", text="Student ID")
+        self.student_table.heading("Name", text="Name")
+        self.student_table.heading("Age", text="Age")
+        self.student_table.heading("Department", text="Department")
+        self.student_table.heading("Marks", text="Marks")
+
+        self.student_table.column("ID", width=100, anchor="center")
+        self.student_table.column("Name", width=180)
+        self.student_table.column("Age", width=70, anchor="center")
+        self.student_table.column("Department", width=200)
+        self.student_table.column("Marks", width=100, anchor="center")
+
+        # Action Frame
+        self.action_frame = tk.Frame(self.manage_page, bg="#F1F5F9")
+        self.action_frame.pack(fill="x", padx=30, pady=10)
+
+        # Update Button
+        self.update_button = tk.Button(
+            self.action_frame,
+            text="Update Student",
+            bg="#172554",
+            fg="#FFFFFF",
+            font=("Arial", 11, "bold"),
+            relief="flat",
+            cursor="hand2",
+            width=18,
+            height=2,
+            command=self.update_student
+        )
+        self.update_button.pack(side="left", padx=5)
+
         # Dashboard button
         self.dashboard_button = tk.Button(self.side_bar_frame, text="Dashboard", bg="#172554", fg="#FFFFFF",font=("Arial", 12), relief="flat", activebackground="#CFE3F1",activeforeground="#172554", cursor="hand2", height=2, width=25, anchor="w",padx=15, pady=8, command=lambda: self.show_page(self.dashboard_page))
 
@@ -113,6 +167,7 @@ class StudentManagementGUI():
 
         # Display Dashboard initially
         self.show_page(self.dashboard_page)
+        self.load_students()
 
     def show_page(self, x): # Opening new pages
         x.tkraise()
@@ -126,6 +181,93 @@ class StudentManagementGUI():
         departments = set(student.department for student in students)
         return len(departments)
 
+    def load_students(self):
+        students = self.system.view_students()
+        for row in self.student_table.get_children():
+            self.student_table.delete(row)
+        for student in students:
+            self.student_table.insert("","end",values=(student.id,student.name,student.age,student.department, student.marks))
+
+    def get_selected_student(self):
+        selected = self.student_table.selection()
+        if selected:
+            return (self.student_table.item(selected[0])["values"])
+        else:
+            self.show_message()
+            return None
+
+    def update_student(self):
+        data = self.get_selected_student()
+        if data is None:
+            return False
+
+        self.update_window = tk.Toplevel(self.root)
+        self.update_window.title("Update Student")
+        self.update_window.geometry("450x500")
+        self.update_window.resizable(False, False)
+        self.update_window.configure(bg="#F1F5F9")
+        tk.Label(self.update_window,text="Update Student Details",font=("Arial", 20, "bold"), bg="#F1F5F9",fg="#172554"
+        ).pack(pady=20)
+
+        # Form Frame
+        form_frame = tk.Frame(self.update_window, bg="#F1F5F9")
+        form_frame.pack(padx=30, pady=10, fill="x")
+
+        # Store Entry widgets
+        self.update_entries = {}
+
+        fields = ["Student ID", "Name", "Age", "Department", "Marks"]
+
+        for index, field in enumerate(fields):
+            tk.Label(form_frame,text=field,font=("Arial", 11, "bold"), bg="#F1F5F9",fg="#172554").pack(anchor="w", pady=(8, 3))
+
+            entry = tk.Entry(form_frame, font=("Arial", 11))
+            entry.pack(fill="x", ipady=5)
+
+            entry.insert(0, data[index])
+
+            self.update_entries[field] = entry
+
+        # Make Student ID read-only
+        self.update_entries["Student ID"].config(state="readonly")
+
+        # Button Frame
+        button_frame = tk.Frame(self.update_window, bg="#F1F5F9")
+        button_frame.pack(pady=20)
+
+        # Save Button
+        tk.Button(
+            button_frame,
+            text="Save Changes",
+            bg="#172554",
+            fg="white",
+            font=("Arial", 11, "bold"),
+            command=lambda: self.save_updated_student(data)
+        ).pack(side="left", padx=10)
+
+        # Cancel Button
+        tk.Button(
+            button_frame,
+            text="Cancel",
+            bg="#CBD5E1",
+            fg="#172554",
+            font=("Arial", 11, "bold"),
+            command=self.update_window.destroy
+        ).pack(side="left", padx=10)
+
+    def save_updated_student(self, data):
+        student_id = data[0]
+        fields = ["Name", "Age", "Department", "Marks"]
+        for index, field in enumerate(fields, start=1):
+            new_value = self.update_entries[field].get()
+            if str(data[index]) != new_value:
+                self.system.update_student(student_id, field.lower(), new_value)
+        self.load_students()
+        self.update_window.destroy()
+
+
+    def show_message(self):
+        messagebox.showwarning("Error", "Kindly Select a student ")
     def run(self):
         self.root.mainloop()
 
