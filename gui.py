@@ -1,5 +1,6 @@
 import tkinter as tk
 from tkinter import ttk, messagebox
+from student import Student
 
 
 class StudentManagementGUI():
@@ -177,7 +178,6 @@ class StudentManagementGUI():
 
         # ------------------------------------------------------------------------------------------------------------
 
-
         # ADD PAGE LAYOUT
         # Heading
         self.add_heading = tk.Label(
@@ -189,14 +189,26 @@ class StudentManagementGUI():
         )
         self.add_heading.pack(anchor="w", padx=30, pady=30)
 
-        # Table Frame
-        self.table_frame = tk.Frame(self.add_page, bg="#FFFFFF")
-        self.table_frame.pack(fill="both", expand=True, padx=30, pady=10)
+        # Form Frame
+        form_frame = tk.Frame(self.add_page, bg="#F1F5F9")
+        form_frame.pack(padx=30, pady=10, fill="x")
+
+        # Store Entry widgets
+        self.add_entries = {}
+
+        fields = ["Student ID", "Name", "Age", "Department", "Marks"]
+
+        for index, field in enumerate(fields):
+            tk.Label(form_frame, text=field, font=("Arial", 11, "bold"), bg="#F1F5F9", fg="#172554").pack(anchor="w",
+                                                                                                          pady=(8, 3))
+            entry = tk.Entry(form_frame, font=("Arial", 11))
+            entry.pack(fill="x", ipady=5)
+            self.add_entries[field] = entry
+
 
         # Action Frame
         self.action_frame_add = tk.Frame(self.add_page, bg="#F1F5F9")
         self.action_frame_add.pack(fill="x", padx=30, pady=10)
-
         # Add Button
         self.add_button = tk.Button(
             self.action_frame_add,
@@ -208,7 +220,7 @@ class StudentManagementGUI():
             cursor="hand2",
             width=18,
             height=2,
-            command=self.update_student
+            command=self.add_student
         )
         self.add_button.pack(side="left", padx=5)
 
@@ -223,7 +235,7 @@ class StudentManagementGUI():
             cursor="hand2",
             width=18,
             height=2,
-            command=self.delete_student
+            command=self.clear_entry
         )
         self.clear_button.pack(side="right", padx=5)
 
@@ -375,6 +387,61 @@ class StudentManagementGUI():
         self.update_window.destroy()
         self.show_message("Information", "Student details updated successfully!")
 
+    def add_student(self):
+        student_id = self.add_entries["Student ID"].get()
+        name = self.add_entries["Name"].get()
+        age = self.add_entries["Age"].get()
+        department = self.add_entries["Department"].get()
+        marks = self.add_entries["Marks"].get()
+
+        try:
+            student_id = int(student_id)
+            if student_id <= 0:
+                self.show_message("Error", "Student ID must be positive.")
+                return
+        except ValueError:
+            self.show_message("Error", "Student ID must be a valid integer.")
+            return
+
+        valid_name = self.check_valid_text(name, "Name")
+        if not valid_name[0]:
+            self.show_message("Error", valid_name[1])
+            return
+
+        valid_age = self.check_valid_age(age)
+        if not valid_age[0]:
+            self.show_message("Error", valid_age[1])
+            return
+
+        valid_department = self.check_valid_text(department, "Department")
+        if not valid_department[0]:
+            self.show_message("Error", valid_department[1])
+            return
+
+        valid_marks = self.check_valid_marks(marks)
+        if not valid_marks[0]:
+            self.show_message("Error", valid_marks[1])
+            return
+
+        student = Student(
+            student_id,
+            valid_name[1],
+            valid_age[1],
+            valid_department[1],
+            valid_marks[1]
+        )
+
+        added = self.system.add_student(student)
+
+        if not added:
+            self.show_message("Error", "Student couldn't be added. Check whether the ID already exists.")
+            return
+
+        self.load_students()
+        self.clear_entry()
+
+        self.show_message("Information", "Student added successfully!")
+
 
     def delete_student(self):
         data = self.get_selected_student()
@@ -392,6 +459,10 @@ class StudentManagementGUI():
             return
         self.load_students()
         self.show_message("Information", "Student details deleted successfully!")
+
+    def clear_entry(self):
+        for entry in self.add_entries.values():
+                entry.delete(0, tk.END)
 
     def show_page(self, x):  # Opening new pages
         x.tkraise()
@@ -447,6 +518,7 @@ class StudentManagementGUI():
             return False, "Marks must be between 0 to 100"
         except ValueError:
             return False, "Please enter a valid integer for the marks."
+
 
     def show_message(self, message_type, message):
         if message_type == "Warning":
