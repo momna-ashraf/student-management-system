@@ -193,7 +193,7 @@ class StudentManagementGUI():
         if selected:
             return (self.student_table.item(selected[0])["values"])
         else:
-            self.show_message()
+            self.show_message("Warning","Kindly select a student")
             return None
 
     def update_student(self):
@@ -257,17 +257,88 @@ class StudentManagementGUI():
 
     def save_updated_student(self, data):
         student_id = data[0]
+        valid_entries = []
         fields = ["Name", "Age", "Department", "Marks"]
         for index, field in enumerate(fields, start=1):
             new_value = self.update_entries[field].get()
+
             if str(data[index]) != new_value:
-                self.system.update_student(student_id, field.lower(), new_value)
+                if field == "Name":
+                    is_valid = self.check_valid_text(new_value, field)
+                    if not is_valid[0]:
+                        self.show_message("Error", is_valid[1])
+                        return
+                    valid_entries.append(("Name", is_valid[1]))
+                if field ==  "Age":
+                    is_valid = self.check_valid_age(new_value)
+                    if not is_valid[0]:
+                        self.show_message("Error", is_valid[1])
+                        return
+                    valid_entries.append(("Age",is_valid[1]))
+
+                if field == "Department":
+                    is_valid = self.check_valid_text(new_value,field)
+                    if not is_valid[0]:
+                        self.show_message("Error",is_valid[1])
+                        return
+                    valid_entries.append(("Department",is_valid[1]))
+                if field == "Marks":
+                    is_valid = self.check_valid_marks(new_value)
+                    if not is_valid[0]:
+                        self.show_message("Error", is_valid[1])
+                        return
+                    valid_entries.append(("Marks",is_valid[1]))
+        if valid_entries == []:
+            self.update_window.destroy()
+            return
+
+        for field, value in valid_entries:
+            success = self.system.update_student(student_id, field.lower(), value)
+
+            if not success:
+                self.show_message("Error", f"Failed to update {field}. Please try again.")
+                return
+
         self.load_students()
         self.update_window.destroy()
+        self.show_message("Information", "Student details updated successfully!")
 
+    def check_valid_age(self, age):
+        try:
+            age = int(age)
+            if age < 15 or age > 30:
+                return False, "Age must be between 15 and 30"
+            return True,age
+        except ValueError:
+            return False, "Age must be a number"
 
-    def show_message(self):
-        messagebox.showwarning("Error", "Kindly Select a student ")
+    def check_valid_text(self, value, field_name):
+
+            if value.strip() == "":
+                return False,(f"{field_name} can't be empty")
+
+            if value.replace(" ", "").isalpha():
+                return True,value.title()
+
+            return False,(f"{field_name} should contain only letters and spaces.")
+
+    def check_valid_marks(self, marks):
+            try:
+                marks = int(marks)
+                if 0 <= marks <= 100:
+                    return True, marks
+                return False, "Marks must be between 0 to 100"
+            except ValueError:
+                return False,"Please enter a valid integer for the marks."
+
+    def show_message(self,message_type,message):
+        if message_type == "Warning":
+            messagebox.showwarning("Warning",message)
+        elif message_type == "Error":
+            messagebox.showerror("Error",message)
+        else:
+            messagebox.showinfo("Information",message)
+
     def run(self):
         self.root.mainloop()
 
