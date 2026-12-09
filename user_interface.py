@@ -71,8 +71,10 @@ class UI:
 
     def search_student(self):
         print("\n======= Search Student ========")
-        student_id = self.get_valid_id("Enter the student ID to search:")
-        student = self.system.search_student(student_id)
+        student_id = input("Enter the student ID to search: ")
+
+        student = self.system.find_student_by_id(student_id)
+
         if student:
             print("Student found successfully")
             self.display_student(student)

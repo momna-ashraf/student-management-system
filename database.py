@@ -35,9 +35,27 @@ class Database:
         self.cursor.execute("SELECT * FROM students")
         return self.cursor.fetchall()
 
-    def get_student_by_id(self, student_id):
-        self.cursor.execute("SELECT * FROM students WHERE id =?", (student_id,))
-        return self.cursor.fetchone()
+    def search_students(self, search_value, search_type = "id"):
+        allowed_fields = {
+            "id": "id",
+            "name": "name",
+            "department": "department"
+        }
+
+        if search_type not in allowed_fields:
+            return []
+
+        field = allowed_fields[search_type]
+
+        if search_type == "id":
+            query = f"SELECT * FROM students WHERE {field} = ?"
+            value = search_value
+        else:
+            query = f"SELECT * FROM students WHERE {field} LIKE ?"
+            value = f"%{search_value}%"
+
+        self.cursor.execute(query, (value,))
+        return self.cursor.fetchall()
 
     def update_student(self, student_id, field, new_value):
         allowed_fields = {"name", "age", "department", "marks"}

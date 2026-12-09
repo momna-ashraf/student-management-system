@@ -3,7 +3,7 @@ from tkinter import ttk, messagebox
 from student import Student
 
 
-class StudentManagementGUI():
+class StudentManagementGUI:
     def __init__(self, system):
         self.system = system
         self.root = tk.Tk()
@@ -41,9 +41,6 @@ class StudentManagementGUI():
         self.add_page = tk.Frame(self.main_frame, bg="#F1F5F9")
         self.add_page.place(relx=0, rely=0, relwidth=1, relheight=1)
 
-        # Search Students Page
-        self.search_page = tk.Frame(self.main_frame, bg="#F1F5F9")
-        self.search_page.place(relx=0, rely=0, relwidth=1, relheight=1)
 
         # DASHBOARD LAYOUT
         # Card Frame
@@ -59,8 +56,14 @@ class StudentManagementGUI():
         tk.Label(self.total_students_number_card, text="TOTAL STUDENTS", bg="#FFFFFF", fg="#64748B",
                  font=("Arial", 11, "bold")).pack(pady=(20, 5))
 
-        tk.Label(self.total_students_number_card, text=str(self.get_total_students()), bg="#FFFFFF", fg="#172554",
-                 font=("Arial", 28, "bold")).pack()
+        self.total_students_label = tk.Label(
+            self.total_students_number_card,
+            text=str(self.get_total_students()),
+            bg="#FFFFFF",
+            fg="#172554",
+            font=("Arial", 28, "bold")
+        )
+        self.total_students_label.pack()
 
         # Total no of Department Card
         self.total_departments_number_card = tk.Frame(self.cards_frame, bg="#FFFFFF", width=250, height=140)
@@ -78,7 +81,7 @@ class StudentManagementGUI():
         self.quick_actions_heading.pack(anchor="w", padx=30, pady=(30, 15))
         # Quick Frame
         self.quick_actions_frame = tk.Frame(self.dashboard_page, bg="#F1F5F9")
-        self.quick_actions_frame.pack(anchor="w", padx=30)
+        self.quick_actions_frame.pack(fill = "x", padx=30)
 
         # Quick Action: Manage Student
         self.quick_manage_student_button = tk.Button(self.quick_actions_frame, text="Manage Students", bg="#172554",
@@ -88,27 +91,27 @@ class StudentManagementGUI():
                                                      command=lambda: self.show_page(self.manage_page))
         self.quick_manage_student_button.pack(side="left", padx=5)
 
+
         # Quick Action: Add Student
         self.quick_add_student_button = tk.Button(self.quick_actions_frame, text="Add Student", bg="#172554",
                                                   fg="#FFFFFF", font=("Arial", 12, "bold"), relief="flat",
                                                   activebackground="#CFE3F1", activeforeground="#172554",
                                                   cursor="hand2", width=20, height=2,
                                                   command=lambda: self.show_page(self.add_page))
-        self.quick_add_student_button.pack(side="left", padx=5)
+        self.quick_add_student_button.pack(side="right", padx=5)
 
-        # Quick Action: Search Student
-        self.quick_search_student_button = tk.Button(self.quick_actions_frame, text="Search Students", bg="#172554",
-                                                     fg="#FFFFFF", font=("Arial", 12, "bold"), relief="flat",
-                                                     activebackground="#CFE3F1", activeforeground="#172554",
-                                                     cursor="hand2", width=20, height=2,
-                                                     command=lambda: self.show_page(self.search_page))
-        self.quick_search_student_button.pack(side="left", padx=5)
         # Card Text
         tk.Label(self.total_departments_number_card, text="TOTAL DEPARTMENTS ", bg="#FFFFFF", fg="#64748B",
                  font=("Arial", 11, "bold")).pack(pady=(20, 5))
 
-        tk.Label(self.total_departments_number_card, text=str(self.get_total_departments()), bg="#FFFFFF", fg="#172554",
-                 font=("Arial", 28, "bold")).pack()
+        self.total_departments_label = tk.Label(
+            self.total_departments_number_card,
+            text=str(self.get_total_departments()),
+            bg="#FFFFFF",
+            fg="#172554",
+            font=("Arial", 28, "bold")
+        )
+        self.total_departments_label.pack()
         # ------------------------------------------------------------------------------------------------
         # MANAGE PAGE LAYOUT
         # Heading
@@ -120,6 +123,32 @@ class StudentManagementGUI():
             bg="#F1F5F9"
         )
         self.manage_heading.pack(anchor="w", padx=30, pady=30)
+        # Search Student Frame
+        self.search_frame = tk.Frame(self.manage_page, bg="#F1F5F9")
+        self.search_frame.pack(fill="x", padx=30, pady=5)
+
+        # First Row: Search Entry and Dropdown
+        self.search_input_frame = tk.Frame(self.search_frame, bg="#F1F5F9")
+        self.search_input_frame.pack(fill="x", pady=5)
+
+        # Search Entry
+        self.search_entry = tk.Entry(
+            self.search_input_frame,
+            font=("Arial", 11)
+        )
+        self.search_entry.pack(side="left", fill="x", expand=True, ipady=7, padx=(0, 10))
+
+        # Search Type Dropdown
+        self.search_type = ttk.Combobox(
+            self.search_input_frame,
+            values=["ID", "Name", "Department"],
+            state="readonly",
+            font=("Arial", 11),
+            width=18
+        )
+        self.search_type.pack(side="right", ipady=5)
+        self.search_type.set("ID")
+
 
         # Table Frame
         self.table_frame = tk.Frame(self.manage_page, bg="#FFFFFF")
@@ -174,7 +203,37 @@ class StudentManagementGUI():
             height=2,
             command=self.delete_student
         )
-        self.delete_button.pack(side="right", padx=5)
+        self.delete_button.pack(side="left", padx=5)
+        # Clear Search Button
+        self.clear_search_button = tk.Button(
+            self.action_frame,
+            text="Clear Search",
+            bg="#CBD5E1",
+            fg="#172554",
+            font=("Arial", 11, "bold"),
+            relief="flat",
+            cursor="hand2",
+            width=15,
+            height=2,
+            command=self.clear_search
+        )
+        self.clear_search_button.pack(side="right", padx=5)
+
+        # Search Button
+        self.search_button = tk.Button(
+            self.action_frame,
+            text="Search",
+            bg="#172554",
+            fg="#FFFFFF",
+            font=("Arial", 11, "bold"),
+            relief="flat",
+            cursor="hand2",
+            width=15,
+            height=2,
+            command=self.search_student
+        )
+        self.search_button.pack(side="right", padx=5)
+
 
         # ------------------------------------------------------------------------------------------------------------
 
@@ -265,14 +324,6 @@ class StudentManagementGUI():
 
         self.add_student_button.pack(fill="x", pady=5)
 
-        # Search student button
-        self.search_student_button = tk.Button(self.side_bar_frame, text="Search Student", bg="#172554", fg="#FFFFFF",
-                                               font=("Arial", 12), relief="flat", activebackground="#CFE3F1",
-                                               activeforeground="#172554", cursor="hand2", height=2, width=25,
-                                               anchor="w", padx=15, pady=8,
-                                               command=lambda: self.show_page(self.search_page))
-
-        self.search_student_button.pack(fill="x", pady=5)
 
         # Display Dashboard initially
         self.show_page(self.dashboard_page)
@@ -384,6 +435,7 @@ class StudentManagementGUI():
                 return
 
         self.load_students()
+        self.update_dashboard_statistics()
         self.update_window.destroy()
         self.show_message("Information", "Student details updated successfully!")
 
@@ -438,6 +490,7 @@ class StudentManagementGUI():
             return
 
         self.load_students()
+        self.update_dashboard_statistics()
         self.clear_entry()
 
         self.show_message("Information", "Student added successfully!")
@@ -458,11 +511,60 @@ class StudentManagementGUI():
             self.show_message("Error", "Failed to delete Selected Student Data. Please try again.")
             return
         self.load_students()
+        self.update_dashboard_statistics()
         self.show_message("Information", "Student details deleted successfully!")
 
+    def search_student(self):
+        search_value = self.search_entry.get().strip()
+        search_type = self.search_type.get().lower()
+
+        if search_value == "":
+            self.show_message("Warning", "Please enter a search value.")
+            return
+
+        if search_type == "id":
+            try:
+                search_value = int(search_value)
+
+                if search_value <= 0:
+                    self.show_message("Error", "Student ID must be positive.")
+                    return
+
+            except ValueError:
+                self.show_message("Error", "Student ID must be a valid integer.")
+                return
+
+        students = self.system.search_student(search_value, search_type)
+
+
+        for row in self.student_table.get_children():
+            self.student_table.delete(row)
+
+        if not students:
+            self.show_message("Information", "No matching students found.")
+            return
+
+        # Display matching students
+        for student in students:
+            self.student_table.insert(
+                "",
+                "end",
+                values=(
+                    student.id,
+                    student.name,
+                    student.age,
+                    student.department,
+                    student.marks
+                )
+            )
+
+    def clear_search(self):
+        self.search_entry.delete(0,tk.END)
+        self.load_students()
     def clear_entry(self):
-        for entry in self.add_entries.values():
-                entry.delete(0, tk.END)
+        self.search_entry.delete(0, tk.END)
+        self.search_type.set("ID")
+        self.load_students()
 
     def show_page(self, x):  # Opening new pages
         x.tkraise()
@@ -518,6 +620,15 @@ class StudentManagementGUI():
             return False, "Marks must be between 0 to 100"
         except ValueError:
             return False, "Please enter a valid integer for the marks."
+
+    def update_dashboard_statistics(self):
+        self.total_students_label.config(
+            text=str(self.get_total_students())
+        )
+
+        self.total_departments_label.config(
+            text=str(self.get_total_departments())
+        )
 
 
     def show_message(self, message_type, message):
