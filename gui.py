@@ -1,9 +1,32 @@
+
 import tkinter as tk
 from tkinter import ttk, messagebox
 from student import Student
 
 
 class StudentManagementGUI:
+    # COLOUR THEME
+    PRIMARY_COLOR = "#172554"  # Navy
+    SECONDARY_COLOR = "#1E3A8A"  # Lighter navy
+    BACKGROUND_COLOR = "#F1F5F9"  # Soft grey
+    CARD_COLOR = "#FFFFFF"  # White
+    TEXT_COLOR = "#172554"  # Main text
+    SECONDARY_TEXT_COLOR = "#64748B"  # Muted text
+    ACCENT_COLOR = "#CFE3F1"  # Light blue
+    BORDER_COLOR = "#CBD5E1"  # Light border
+
+    # TYPOGRAPHY
+    HEADING_FONT = ("Arial", 24, "bold")
+    SUBHEADING_FONT = ("Arial", 16, "bold")
+    BODY_FONT = ("Arial", 11)
+    BUTTON_FONT = ("Arial", 11, "bold")
+    LABEL_FONT = ("Arial", 11, "bold")
+
+    # SPACING
+    SMALL_SPACING = 5
+    MEDIUM_SPACING = 10
+    LARGE_SPACING = 30
+
     def __init__(self, system):
         self.system = system
         self.root = tk.Tk()
@@ -12,61 +35,144 @@ class StudentManagementGUI:
         self.root.title("Student Management System")
 
         # Side Bar Frame
-        self.side_bar_frame = tk.Frame(self.root, bg="#172554", width=275, height=700)
-        self.side_bar_frame.pack(fill="y", expand=False, anchor="w", side="left")
+        self.side_bar_frame = tk.Frame(
+            self.root,
+            bg=self.PRIMARY_COLOR,
+            width=275,
+            height=700
+        )
+        self.side_bar_frame.pack(
+            fill="y",
+            expand=False,
+            anchor="w",
+            side="left"
+        )
         self.side_bar_frame.pack_propagate(False)
 
-        self.side_bar_title = tk.Label(self.side_bar_frame, text="Student Management", bg="#172554", fg="#FFFFFF",
-                                       font=("Arial", 16, "bold"), justify="left", anchor="w", wraplength=180)
+        self.side_bar_title = tk.Label(
+            self.side_bar_frame,
+            text="Student Management",
+            bg=self.PRIMARY_COLOR,
+            fg=self.CARD_COLOR,
+            font=self.SUBHEADING_FONT,
+            justify="left",
+            anchor="w",
+            wraplength=180
+        )
         self.side_bar_title.pack(padx=20, pady=25, fill="x")
 
         # Main Frame
-        self.main_frame = tk.Frame(self.root, bg="#F1F5F9", width=825, height=700)
-        self.main_frame.pack(fill="both", expand=True, anchor="e", side="left")
+        self.main_frame = tk.Frame(
+            self.root,
+            bg=self.BACKGROUND_COLOR,
+            width=825,
+            height=700
+        )
+        self.main_frame.pack(
+            fill="both",
+            expand=True,
+            anchor="e",
+            side="left"
+        )
 
         # Dashboard page
-        self.dashboard_page = tk.Frame(self.main_frame, bg="#F1F5F9")
-        self.dashboard_page.place(relx=0, rely=0, relwidth=1, relheight=1)
+        self.dashboard_page = tk.Frame(
+            self.main_frame,
+            bg=self.BACKGROUND_COLOR
+        )
+        self.dashboard_page.place(
+            relx=0,
+            rely=0,
+            relwidth=1,
+            relheight=1
+        )
 
-        tk.Label(self.dashboard_page, text="Welcome to Student Management System", font=("Arial", 24, "bold"),
-                 bg="#F1F5F9").pack(pady=30)
-        tk.Label(self.dashboard_page, text="Manage your student records efficiently", font=("Arial", 11),
-                 bg="#F1F5F9").pack(pady=10)
+        tk.Label(
+            self.dashboard_page,
+            text="Welcome to Student Management System",
+            font=("Arial", 24, "bold"),
+            bg=self.BACKGROUND_COLOR
+        ).pack(pady=30)
+
+        tk.Label(
+            self.dashboard_page,
+            text="Manage your student records efficiently",
+            font=("Arial", 11),
+            bg=self.BACKGROUND_COLOR
+        ).pack(pady=10)
 
         # Manage Page
-        self.manage_page = tk.Frame(self.main_frame, bg="#F1F5F9")
-        self.manage_page.place(relx=0, rely=0, relwidth=1, relheight=1)
+        self.manage_page = tk.Frame(
+            self.main_frame,
+            bg=self.BACKGROUND_COLOR
+        )
+        self.manage_page.place(
+            relx=0,
+            rely=0,
+            relwidth=1,
+            relheight=1
+        )
 
         # Add Page
-        self.add_page = tk.Frame(self.main_frame, bg="#F1F5F9")
-        self.add_page.place(relx=0, rely=0, relwidth=1, relheight=1)
-
+        self.add_page = tk.Frame(
+            self.main_frame,
+            bg=self.BACKGROUND_COLOR
+        )
+        self.add_page.place(
+            relx=0,
+            rely=0,
+            relwidth=1,
+            relheight=1
+        )
 
         # DASHBOARD LAYOUT
+
         # Card Frame
-        self.cards_frame = tk.Frame(self.dashboard_page, bg="#F1F5F9")
-        self.cards_frame.pack(anchor="center", padx=10, pady=10)
+        self.cards_frame = tk.Frame(
+            self.dashboard_page,
+            bg=self.BACKGROUND_COLOR
+        )
+        self.cards_frame.pack(
+            anchor="center",
+            padx=10,
+            pady=10
+        )
 
         # Total no of Students Card
-        self.total_students_number_card = tk.Frame(self.cards_frame, bg="#FFFFFF", width=250, height=140)
+        self.total_students_number_card = tk.Frame(
+            self.cards_frame,
+            bg=self.CARD_COLOR,
+            width=250,
+            height=140
+        )
         self.total_students_number_card.pack(side="left", padx=10)
         self.total_students_number_card.pack_propagate(False)
 
         # Card Text
-        tk.Label(self.total_students_number_card, text="TOTAL STUDENTS", bg="#FFFFFF", fg="#64748B",
-                 font=("Arial", 11, "bold")).pack(pady=(20, 5))
+        tk.Label(
+            self.total_students_number_card,
+            text="TOTAL STUDENTS",
+            bg=self.CARD_COLOR,
+            fg=self.SECONDARY_TEXT_COLOR,
+            font=("Arial", 11, "bold")
+        ).pack(pady=(20, 5))
 
         self.total_students_label = tk.Label(
             self.total_students_number_card,
             text=str(self.get_total_students()),
-            bg="#FFFFFF",
-            fg="#172554",
+            bg=self.CARD_COLOR,
+            fg=self.TEXT_COLOR,
             font=("Arial", 28, "bold")
         )
         self.total_students_label.pack()
 
         # Total no of Department Card
-        self.total_departments_number_card = tk.Frame(self.cards_frame, bg="#FFFFFF", width=250, height=140)
+        self.total_departments_number_card = tk.Frame(
+            self.cards_frame,
+            bg=self.CARD_COLOR,
+            width=250,
+            height=140
+        )
         self.total_departments_number_card.pack(side="left", padx=10)
         self.total_departments_number_card.pack_propagate(False)
 
@@ -75,68 +181,128 @@ class StudentManagementGUI:
             self.dashboard_page,
             text="QUICK ACTIONS",
             font=("Arial", 16, "bold"),
-            fg="#172554",
-            bg="#F1F5F9"
+            fg=self.TEXT_COLOR,
+            bg=self.BACKGROUND_COLOR
         )
-        self.quick_actions_heading.pack(anchor="w", padx=30, pady=(30, 15))
+        self.quick_actions_heading.pack(
+            anchor="w",
+            padx=30,
+            pady=(30, 15)
+        )
+
         # Quick Frame
-        self.quick_actions_frame = tk.Frame(self.dashboard_page, bg="#F1F5F9")
-        self.quick_actions_frame.pack(fill = "x", padx=30)
+        self.quick_actions_frame = tk.Frame(
+            self.dashboard_page,
+            bg=self.BACKGROUND_COLOR
+        )
+        self.quick_actions_frame.pack(fill="x", padx=30)
 
         # Quick Action: Manage Student
-        self.quick_manage_student_button = tk.Button(self.quick_actions_frame, text="Manage Students", bg="#172554",
-                                                     fg="#FFFFFF", font=("Arial", 12, "bold"), relief="flat",
-                                                     activebackground="#CFE3F1", activeforeground="#172554",
-                                                     cursor="hand2", width=20, height=2,
-                                                     command=lambda: self.show_page(self.manage_page))
+        self.quick_manage_student_button = tk.Button(
+            self.quick_actions_frame,
+            text="Manage Students",
+            bg=self.PRIMARY_COLOR,
+            fg=self.CARD_COLOR,
+            font=("Arial", 12, "bold"),
+            relief="flat",
+            activebackground=self.ACCENT_COLOR,
+            activeforeground=self.TEXT_COLOR,
+            cursor="hand2",
+            width=20,
+            height=2,
+            command=lambda: self.show_page(self.manage_page)
+        )
         self.quick_manage_student_button.pack(side="left", padx=5)
-
+        self.add_hover_effect(
+            self.quick_manage_student_button,
+            self.PRIMARY_COLOR,
+            self.ACCENT_COLOR,
+            self.CARD_COLOR,
+            self.TEXT_COLOR
+        )
 
         # Quick Action: Add Student
-        self.quick_add_student_button = tk.Button(self.quick_actions_frame, text="Add Student", bg="#172554",
-                                                  fg="#FFFFFF", font=("Arial", 12, "bold"), relief="flat",
-                                                  activebackground="#CFE3F1", activeforeground="#172554",
-                                                  cursor="hand2", width=20, height=2,
-                                                  command=lambda: self.show_page(self.add_page))
+        self.quick_add_student_button = tk.Button(
+            self.quick_actions_frame,
+            text="Add Student",
+            bg=self.PRIMARY_COLOR,
+            fg=self.CARD_COLOR,
+            font=("Arial", 12, "bold"),
+            relief="flat",
+            activebackground=self.ACCENT_COLOR,
+            activeforeground=self.TEXT_COLOR,
+            cursor="hand2",
+            width=20,
+            height=2,
+            command=lambda: self.show_page(self.add_page)
+        )
+
         self.quick_add_student_button.pack(side="right", padx=5)
+        self.add_hover_effect(
+            self.quick_add_student_button,
+            self.PRIMARY_COLOR,
+            self.ACCENT_COLOR,
+            self.CARD_COLOR,
+            self.TEXT_COLOR
+        )
 
         # Card Text
-        tk.Label(self.total_departments_number_card, text="TOTAL DEPARTMENTS ", bg="#FFFFFF", fg="#64748B",
-                 font=("Arial", 11, "bold")).pack(pady=(20, 5))
+        tk.Label(
+            self.total_departments_number_card,
+            text="TOTAL DEPARTMENTS ",
+            bg=self.CARD_COLOR,
+            fg=self.SECONDARY_TEXT_COLOR,
+            font=("Arial", 11, "bold")
+        ).pack(pady=(20, 5))
 
         self.total_departments_label = tk.Label(
             self.total_departments_number_card,
             text=str(self.get_total_departments()),
-            bg="#FFFFFF",
-            fg="#172554",
+            bg=self.CARD_COLOR,
+            fg=self.TEXT_COLOR,
             font=("Arial", 28, "bold")
         )
         self.total_departments_label.pack()
-        # ------------------------------------------------------------------------------------------------
+
+        # --------------------------------------------------
         # MANAGE PAGE LAYOUT
+
         # Heading
         self.manage_heading = tk.Label(
             self.manage_page,
             text="Manage Students",
             font=("Arial", 24, "bold"),
-            fg="#172554",
-            bg="#F1F5F9"
+            fg=self.TEXT_COLOR,
+            bg=self.BACKGROUND_COLOR
         )
         self.manage_heading.pack(anchor="w", padx=30, pady=30)
+
         # Search Student Frame
-        self.search_frame = tk.Frame(self.manage_page, bg="#F1F5F9")
+        self.search_frame = tk.Frame(
+            self.manage_page,
+            bg=self.BACKGROUND_COLOR
+        )
         self.search_frame.pack(fill="x", padx=30, pady=5)
 
         # First Row: Search Entry and Dropdown
-        self.search_input_frame = tk.Frame(self.search_frame, bg="#F1F5F9")
+        self.search_input_frame = tk.Frame(
+            self.search_frame,
+            bg=self.BACKGROUND_COLOR
+        )
         self.search_input_frame.pack(fill="x", pady=5)
 
         # Search Entry
         self.search_entry = tk.Entry(
             self.search_input_frame,
-            font=("Arial", 11)
         )
-        self.search_entry.pack(side="left", fill="x", expand=True, ipady=7, padx=(0, 10))
+        self.style_entry(self.search_entry)
+        self.search_entry.pack(
+            side="left",
+            fill="x",
+            expand=True,
+            ipady=7,
+            padx=(0, 10)
+        )
 
         # Search Type Dropdown
         self.search_type = ttk.Combobox(
@@ -149,15 +315,41 @@ class StudentManagementGUI:
         self.search_type.pack(side="right", ipady=5)
         self.search_type.set("ID")
 
-
         # Table Frame
-        self.table_frame = tk.Frame(self.manage_page, bg="#FFFFFF")
-        self.table_frame.pack(fill="both", expand=True, padx=30, pady=10)
+        self.table_frame = tk.Frame(
+            self.manage_page,
+            bg=self.CARD_COLOR
+        )
+        self.table_frame.pack(
+            fill="both",
+            expand=True,
+            padx=30,
+            pady=10
+        )
 
         # Student Table
-        self.student_table = ttk.Treeview(self.table_frame, columns=("ID", "Name", "Age", "Department", "Marks"),
-                                          show="headings")
-        self.student_table.pack(fill="both", expand=True)
+        self.student_table = ttk.Treeview(
+            self.table_frame,
+            columns=("ID", "Name", "Age", "Department", "Marks"),
+            show="headings"
+        )
+
+        self.student_scrollbar = ttk.Scrollbar(
+            self.table_frame,
+            orient="vertical",
+            command=self.student_table.yview
+        )
+
+        self.student_table.configure(
+            yscrollcommand=self.student_scrollbar.set
+        )
+
+        self.student_table.pack(
+            side="left",
+            fill="both",
+            expand=True
+        )
+        self.student_scrollbar.pack(side="right", fill="y")
 
         self.student_table.heading("ID", text="Student ID")
         self.student_table.heading("Name", text="Name")
@@ -171,16 +363,21 @@ class StudentManagementGUI:
         self.student_table.column("Department", width=200)
         self.student_table.column("Marks", width=100, anchor="center")
 
+        self.style_treeview()
+
         # Action Frame
-        self.action_frame = tk.Frame(self.manage_page, bg="#F1F5F9")
+        self.action_frame = tk.Frame(
+            self.manage_page,
+            bg=self.BACKGROUND_COLOR
+        )
         self.action_frame.pack(fill="x", padx=30, pady=10)
 
         # Update Button
         self.update_button = tk.Button(
             self.action_frame,
             text="Update Student",
-            bg="#172554",
-            fg="#FFFFFF",
+            bg=self.PRIMARY_COLOR,
+            fg=self.CARD_COLOR,
             font=("Arial", 11, "bold"),
             relief="flat",
             cursor="hand2",
@@ -189,13 +386,20 @@ class StudentManagementGUI:
             command=self.update_student
         )
         self.update_button.pack(side="left", padx=5)
+        self.add_hover_effect(
+            self.update_button,
+            self.PRIMARY_COLOR,
+            self.ACCENT_COLOR,
+            self.CARD_COLOR,
+            self.TEXT_COLOR
+        )
 
         # Delete Button
         self.delete_button = tk.Button(
             self.action_frame,
             text="Delete Student",
-            bg="#172554",
-            fg="#FFFFFF",
+            bg=self.PRIMARY_COLOR,
+            fg=self.CARD_COLOR,
             font=("Arial", 11, "bold"),
             relief="flat",
             cursor="hand2",
@@ -204,12 +408,20 @@ class StudentManagementGUI:
             command=self.delete_student
         )
         self.delete_button.pack(side="left", padx=5)
+        self.add_hover_effect(
+            self.delete_button,
+            self.PRIMARY_COLOR,
+            self.ACCENT_COLOR,
+            self.CARD_COLOR,
+            self.TEXT_COLOR
+        )
+
         # Clear Search Button
         self.clear_search_button = tk.Button(
             self.action_frame,
             text="Clear Search",
-            bg="#CBD5E1",
-            fg="#172554",
+            bg=self.BORDER_COLOR,
+            fg=self.TEXT_COLOR,
             font=("Arial", 11, "bold"),
             relief="flat",
             cursor="hand2",
@@ -218,13 +430,20 @@ class StudentManagementGUI:
             command=self.clear_search
         )
         self.clear_search_button.pack(side="right", padx=5)
+        self.add_hover_effect(
+            self.clear_search_button,
+            self.PRIMARY_COLOR,
+            self.ACCENT_COLOR,
+            self.CARD_COLOR,
+            self.TEXT_COLOR
+        )
 
         # Search Button
         self.search_button = tk.Button(
             self.action_frame,
             text="Search",
-            bg="#172554",
-            fg="#FFFFFF",
+            bg=self.PRIMARY_COLOR,
+            fg=self.CARD_COLOR,
             font=("Arial", 11, "bold"),
             relief="flat",
             cursor="hand2",
@@ -233,23 +452,32 @@ class StudentManagementGUI:
             command=self.search_student
         )
         self.search_button.pack(side="right", padx=5)
+        self.add_hover_effect(
+            self.search_button,
+            self.PRIMARY_COLOR,
+            self.ACCENT_COLOR,
+            self.CARD_COLOR,
+            self.TEXT_COLOR
+        )
 
-
-        # ------------------------------------------------------------------------------------------------------------
-
+        # --------------------------------------------------
         # ADD PAGE LAYOUT
+
         # Heading
         self.add_heading = tk.Label(
             self.add_page,
             text="Add Students",
             font=("Arial", 24, "bold"),
-            fg="#172554",
-            bg="#F1F5F9"
+            fg=self.TEXT_COLOR,
+            bg=self.BACKGROUND_COLOR
         )
         self.add_heading.pack(anchor="w", padx=30, pady=30)
 
         # Form Frame
-        form_frame = tk.Frame(self.add_page, bg="#F1F5F9")
+        form_frame = tk.Frame(
+            self.add_page,
+            bg=self.BACKGROUND_COLOR
+        )
         form_frame.pack(padx=30, pady=10, fill="x")
 
         # Store Entry widgets
@@ -258,22 +486,34 @@ class StudentManagementGUI:
         fields = ["Student ID", "Name", "Age", "Department", "Marks"]
 
         for index, field in enumerate(fields):
-            tk.Label(form_frame, text=field, font=("Arial", 11, "bold"), bg="#F1F5F9", fg="#172554").pack(anchor="w",
-                                                                                                          pady=(8, 3))
-            entry = tk.Entry(form_frame, font=("Arial", 11))
+            tk.Label(
+                form_frame,
+                text=field,
+                font=("Arial", 11, "bold"),
+                bg=self.BACKGROUND_COLOR,
+                fg=self.TEXT_COLOR
+            ).pack(anchor="w", pady=(8, 3))
+
+            entry = tk.Entry(
+                form_frame,
+            )
+            self.style_entry(entry)
             entry.pack(fill="x", ipady=5)
             self.add_entries[field] = entry
 
-
         # Action Frame
-        self.action_frame_add = tk.Frame(self.add_page, bg="#F1F5F9")
+        self.action_frame_add = tk.Frame(
+            self.add_page,
+            bg=self.BACKGROUND_COLOR
+        )
         self.action_frame_add.pack(fill="x", padx=30, pady=10)
+
         # Add Button
         self.add_button = tk.Button(
             self.action_frame_add,
             text="Add Student",
-            bg="#172554",
-            fg="#FFFFFF",
+            bg=self.PRIMARY_COLOR,
+            fg=self.CARD_COLOR,
             font=("Arial", 11, "bold"),
             relief="flat",
             cursor="hand2",
@@ -282,13 +522,20 @@ class StudentManagementGUI:
             command=self.add_student
         )
         self.add_button.pack(side="left", padx=5)
+        self.add_hover_effect(
+            self.add_button,
+            self.PRIMARY_COLOR,
+            self.ACCENT_COLOR,
+            self.CARD_COLOR,
+            self.TEXT_COLOR
+        )
 
         # Clear Button
         self.clear_button = tk.Button(
             self.action_frame_add,
             text="Clear",
-            bg="#172554",
-            fg="#FFFFFF",
+            bg=self.PRIMARY_COLOR,
+            fg=self.CARD_COLOR,
             font=("Arial", 11, "bold"),
             relief="flat",
             cursor="hand2",
@@ -297,33 +544,97 @@ class StudentManagementGUI:
             command=self.clear_entry
         )
         self.clear_button.pack(side="right", padx=5)
+        self.add_hover_effect(
+            self.clear_button,
+            self.PRIMARY_COLOR,
+            self.ACCENT_COLOR,
+            self.CARD_COLOR,
+            self.TEXT_COLOR
+        )
 
-        # ------------------------------------------------------------------------------------------------
+        # --------------------------------------------------
+        # SIDEBAR NAVIGATION BUTTONS
+
         # Dashboard button
-        self.dashboard_button = tk.Button(self.side_bar_frame, text="Dashboard", bg="#172554", fg="#FFFFFF",
-                                          font=("Arial", 12), relief="flat", activebackground="#CFE3F1",
-                                          activeforeground="#172554", cursor="hand2", height=2, width=25, anchor="w",
-                                          padx=15, pady=8, command=lambda: self.show_page(self.dashboard_page))
-
+        self.dashboard_button = tk.Button(
+            self.side_bar_frame,
+            text="Dashboard",
+            bg=self.PRIMARY_COLOR,
+            fg=self.CARD_COLOR,
+            font=("Arial", 12),
+            relief="flat",
+            activebackground=self.ACCENT_COLOR,
+            activeforeground=self.TEXT_COLOR,
+            cursor="hand2",
+            height=2,
+            width=25,
+            anchor="w",
+            padx=15,
+            pady=8,
+            command=lambda: self.show_page(self.dashboard_page)
+        )
         self.dashboard_button.pack(fill="x")
+        self.add_hover_effect(
+            self.dashboard_button,
+            self.PRIMARY_COLOR,
+            self.ACCENT_COLOR,
+            self.CARD_COLOR,
+            self.TEXT_COLOR
+        )
 
         # Manage Button
-        self.manage_student_button = tk.Button(self.side_bar_frame, text="Manage Students", bg="#172554", fg="#FFFFFF",
-                                               font=("Arial", 12), relief="flat", activebackground="#CFE3F1",
-                                               activeforeground="#172554", cursor="hand2", height=2, width=25,
-                                               anchor="w", padx=15, pady=8,
-                                               command=lambda: self.show_page(self.manage_page))
-
+        self.manage_student_button = tk.Button(
+            self.side_bar_frame,
+            text="Manage Students",
+            bg=self.PRIMARY_COLOR,
+            fg=self.CARD_COLOR,
+            font=("Arial", 12),
+            relief="flat",
+            activebackground=self.ACCENT_COLOR,
+            activeforeground=self.TEXT_COLOR,
+            cursor="hand2",
+            height=2,
+            width=25,
+            anchor="w",
+            padx=15,
+            pady=8,
+            command=lambda: self.show_page(self.manage_page)
+        )
         self.manage_student_button.pack(fill="x", pady=5)
+        self.add_hover_effect(
+            self.manage_student_button,
+            self.PRIMARY_COLOR,
+            self.ACCENT_COLOR,
+            self.CARD_COLOR,
+            self.TEXT_COLOR
+        )
 
         # Add student button
-        self.add_student_button = tk.Button(self.side_bar_frame, text="Add Student", bg="#172554", fg="#FFFFFF",
-                                            font=("Arial", 12), relief="flat", activebackground="#CFE3F1",
-                                            activeforeground="#172554", cursor="hand2", height=2, width=25, anchor="w",
-                                            padx=15, pady=8, command=lambda: self.show_page(self.add_page))
-
+        self.add_student_button = tk.Button(
+            self.side_bar_frame,
+            text="Add Student",
+            bg=self.PRIMARY_COLOR,
+            fg=self.CARD_COLOR,
+            font=("Arial", 12),
+            relief="flat",
+            activebackground=self.ACCENT_COLOR,
+            activeforeground=self.TEXT_COLOR,
+            cursor="hand2",
+            height=2,
+            width=25,
+            anchor="w",
+            padx=15,
+            pady=8,
+            command=lambda: self.show_page(self.add_page)
+        )
         self.add_student_button.pack(fill="x", pady=5)
-
+        self.add_hover_effect(
+            self.add_student_button,
+            self.PRIMARY_COLOR,
+            self.ACCENT_COLOR,
+            self.CARD_COLOR,
+            self.TEXT_COLOR
+        )
 
         # Display Dashboard initially
         self.show_page(self.dashboard_page)
@@ -338,13 +649,21 @@ class StudentManagementGUI:
         self.update_window.title("Update Student")
         self.update_window.geometry("450x500")
         self.update_window.resizable(False, False)
-        self.update_window.configure(bg="#F1F5F9")
-        tk.Label(self.update_window, text="Update Student Details", font=("Arial", 20, "bold"), bg="#F1F5F9",
-                 fg="#172554"
-                 ).pack(pady=20)
+        self.update_window.configure(bg=self.BACKGROUND_COLOR)
+
+        tk.Label(
+            self.update_window,
+            text="Update Student Details",
+            font=("Arial", 20, "bold"),
+            bg=self.BACKGROUND_COLOR,
+            fg=self.TEXT_COLOR
+        ).pack(pady=20)
 
         # Form Frame
-        form_frame = tk.Frame(self.update_window, bg="#F1F5F9")
+        form_frame = tk.Frame(
+            self.update_window,
+            bg=self.BACKGROUND_COLOR
+        )
         form_frame.pack(padx=30, pady=10, fill="x")
 
         # Store Entry widgets
@@ -353,10 +672,18 @@ class StudentManagementGUI:
         fields = ["Student ID", "Name", "Age", "Department", "Marks"]
 
         for index, field in enumerate(fields):
-            tk.Label(form_frame, text=field, font=("Arial", 11, "bold"), bg="#F1F5F9", fg="#172554").pack(anchor="w",
-                                                                                                          pady=(8, 3))
+            tk.Label(
+                form_frame,
+                text=field,
+                font=("Arial", 11, "bold"),
+                bg=self.BACKGROUND_COLOR,
+                fg=self.TEXT_COLOR
+            ).pack(anchor="w", pady=(8, 3))
 
-            entry = tk.Entry(form_frame, font=("Arial", 11))
+            entry = tk.Entry(
+                form_frame,
+            )
+            self.style_entry(entry)
             entry.pack(fill="x", ipady=5)
 
             entry.insert(0, data[index])
@@ -367,15 +694,18 @@ class StudentManagementGUI:
         self.update_entries["Student ID"].config(state="readonly")
 
         # Button Frame
-        button_frame = tk.Frame(self.update_window, bg="#F1F5F9")
+        button_frame = tk.Frame(
+            self.update_window,
+            bg=self.BACKGROUND_COLOR
+        )
         button_frame.pack(pady=20)
 
         # Save Button
         tk.Button(
             button_frame,
             text="Save Changes",
-            bg="#172554",
-            fg="white",
+            bg=self.PRIMARY_COLOR,
+            fg=self.CARD_COLOR,
             font=("Arial", 11, "bold"),
             command=lambda: self.save_updated_student(data)
         ).pack(side="left", padx=10)
@@ -384,8 +714,8 @@ class StudentManagementGUI:
         tk.Button(
             button_frame,
             text="Cancel",
-            bg="#CBD5E1",
-            fg="#172554",
+            bg=self.BORDER_COLOR,
+            fg=self.TEXT_COLOR,
             font=("Arial", 11, "bold"),
             command=self.update_window.destroy
         ).pack(side="left", padx=10)
@@ -394,6 +724,7 @@ class StudentManagementGUI:
         student_id = data[0]
         valid_entries = []
         fields = ["Name", "Age", "Department", "Marks"]
+
         for index, field in enumerate(fields, start=1):
             new_value = self.update_entries[field].get()
 
@@ -404,6 +735,7 @@ class StudentManagementGUI:
                         self.show_message("Error", is_valid[1])
                         return
                     valid_entries.append(("Name", is_valid[1]))
+
                 if field == "Age":
                     is_valid = self.check_valid_age(new_value)
                     if not is_valid[0]:
@@ -417,27 +749,39 @@ class StudentManagementGUI:
                         self.show_message("Error", is_valid[1])
                         return
                     valid_entries.append(("Department", is_valid[1]))
+
                 if field == "Marks":
                     is_valid = self.check_valid_marks(new_value)
                     if not is_valid[0]:
                         self.show_message("Error", is_valid[1])
                         return
                     valid_entries.append(("Marks", is_valid[1]))
+
         if valid_entries == []:
             self.update_window.destroy()
             return
 
         for field, value in valid_entries:
-            success = self.system.update_student(student_id, field.lower(), value)
+            success = self.system.update_student(
+                student_id,
+                field.lower(),
+                value
+            )
 
             if not success:
-                self.show_message("Error", f"Failed to update {field}. Please try again.")
+                self.show_message(
+                    "Error",
+                    f"Failed to update {field}. Please try again."
+                )
                 return
 
         self.load_students()
         self.update_dashboard_statistics()
         self.update_window.destroy()
-        self.show_message("Information", "Student details updated successfully!")
+        self.show_message(
+            "Information",
+            "Student details updated successfully!"
+        )
 
     def add_student(self):
         student_id = self.add_entries["Student ID"].get()
@@ -452,7 +796,10 @@ class StudentManagementGUI:
                 self.show_message("Error", "Student ID must be positive.")
                 return
         except ValueError:
-            self.show_message("Error", "Student ID must be a valid integer.")
+            self.show_message(
+                "Error",
+                "Student ID must be a valid integer."
+            )
             return
 
         valid_name = self.check_valid_text(name, "Name")
@@ -486,21 +833,31 @@ class StudentManagementGUI:
         added = self.system.add_student(student)
 
         if not added:
-            self.show_message("Error", "Student couldn't be added. Check whether the ID already exists.")
+            self.show_message(
+                "Error",
+                "Student couldn't be added. Check whether the ID already exists."
+            )
             return
 
         self.load_students()
         self.update_dashboard_statistics()
         self.clear_entry()
 
-        self.show_message("Information", "Student added successfully!")
-
+        self.show_message(
+            "Information",
+            "Student added successfully!"
+        )
 
     def delete_student(self):
         data = self.get_selected_student()
         if data is None:
             return False
-        answer = messagebox.askyesno("Confirmation", (f"Do you want to delete ID: {data[0]} student?"))
+
+        answer = messagebox.askyesno(
+            "Confirmation",
+            f"Do you want to delete ID: {data[0]} student?"
+        )
+
         if not answer:
             return False
 
@@ -508,11 +865,18 @@ class StudentManagementGUI:
 
         deleted = self.system.delete_student(id_delete)
         if not deleted:
-            self.show_message("Error", "Failed to delete Selected Student Data. Please try again.")
+            self.show_message(
+                "Error",
+                "Failed to delete Selected Student Data. Please try again."
+            )
             return
+
         self.load_students()
         self.update_dashboard_statistics()
-        self.show_message("Information", "Student details deleted successfully!")
+        self.show_message(
+            "Information",
+            "Student details deleted successfully!"
+        )
 
     def search_student(self):
         search_value = self.search_entry.get().strip()
@@ -531,17 +895,22 @@ class StudentManagementGUI:
                     return
 
             except ValueError:
-                self.show_message("Error", "Student ID must be a valid integer.")
+                self.show_message(
+                    "Error",
+                    "Student ID must be a valid integer."
+                )
                 return
 
         students = self.system.search_student(search_value, search_type)
-
 
         for row in self.student_table.get_children():
             self.student_table.delete(row)
 
         if not students:
-            self.show_message("Information", "No matching students found.")
+            self.show_message(
+                "Information",
+                "No matching students found."
+            )
             return
 
         # Display matching students
@@ -559,40 +928,77 @@ class StudentManagementGUI:
             )
 
     def clear_search(self):
-        self.search_entry.delete(0,tk.END)
-        self.load_students()
-    def clear_entry(self):
         self.search_entry.delete(0, tk.END)
         self.search_type.set("ID")
         self.load_students()
 
-    def show_page(self, x):  # Opening new pages
-        x.tkraise()
+    def clear_entry(self):
+        for i in self.add_entries:
+            self.add_entries[i].delete(0, tk.END)
+        self.load_students()
+
+    def show_page(self, page):
+
+        page.tkraise()
+
+        navigation_buttons = {
+            self.dashboard_page: self.dashboard_button,
+            self.manage_page: self.manage_student_button,
+            self.add_page: self.add_student_button
+        }
+
+        for button in navigation_buttons.values():
+            button.config(
+                bg=self.PRIMARY_COLOR,
+                fg=self.CARD_COLOR
+            )
+
+        active_button = navigation_buttons[page]
+
+        active_button.config(
+            bg=self.ACCENT_COLOR,
+            fg=self.TEXT_COLOR
+        )
 
     def get_total_students(self):
         student_list = self.system.view_students()
-        return (len(student_list))
+        return len(student_list)
 
     def get_total_departments(self):
         students = self.system.view_students()
-        departments = set(student.department for student in students)
+        departments = set(
+            student.department for student in students
+        )
         return len(departments)
 
     def load_students(self):
         students = self.system.view_students()
+
         for row in self.student_table.get_children():
             self.student_table.delete(row)
+
         for student in students:
-            self.student_table.insert("", "end",
-                                      values=(student.id, student.name, student.age, student.department, student.marks))
+            self.student_table.insert(
+                "",
+                "end",
+                values=(
+                    student.id,
+                    student.name,
+                    student.age,
+                    student.department,
+                    student.marks
+                )
+            )
 
     def get_selected_student(self):
         selected = self.student_table.selection()
+
         if selected:
-            return (self.student_table.item(selected[0])["values"])
+            return self.student_table.item(selected[0])["values"]
         else:
             self.show_message("Warning", "Kindly select a student")
             return None
+
     def check_valid_age(self, age):
         try:
             age = int(age)
@@ -603,14 +1009,13 @@ class StudentManagementGUI:
             return False, "Age must be a number"
 
     def check_valid_text(self, value, field_name):
-
         if value.strip() == "":
-            return False, (f"{field_name} can't be empty")
+            return False, f"{field_name} can't be empty"
 
         if value.replace(" ", "").isalpha():
             return True, value.title()
 
-        return False, (f"{field_name} should contain only letters and spaces.")
+        return False, f"{field_name} should contain only letters and spaces."
 
     def check_valid_marks(self, marks):
         try:
@@ -630,7 +1035,6 @@ class StudentManagementGUI:
             text=str(self.get_total_departments())
         )
 
-
     def show_message(self, message_type, message):
         if message_type == "Warning":
             messagebox.showwarning("Warning", message)
@@ -639,5 +1043,63 @@ class StudentManagementGUI:
         else:
             messagebox.showinfo("Information", message)
 
+    def add_hover_effect(self, button, normal_bg, hover_bg,
+                         normal_fg, hover_fg):
+        button.bind(
+            "<Enter>",
+            lambda event: button.config(
+                bg=hover_bg,
+                fg=hover_fg
+            )
+        )
+
+        button.bind(
+            "<Leave>",
+            lambda event: button.config(
+                bg=normal_bg,
+                fg=normal_fg
+            )
+        )
+
+    def style_entry(self, entry):
+        entry.config(
+            font=self.BODY_FONT,
+            bg=self.CARD_COLOR,
+            fg=self.TEXT_COLOR,
+            relief="flat",
+            insertbackground=self.TEXT_COLOR,
+            highlightthickness=1,
+            highlightbackground=self.BORDER_COLOR,
+            highlightcolor=self.SECONDARY_COLOR
+        )
+
+    def style_treeview(self):
+        style = ttk.Style()
+
+        style.theme_use("clam")
+        style.configure(
+            "Treeview",
+            background=self.CARD_COLOR,
+            foreground=self.TEXT_COLOR,
+            rowheight=35,
+            fieldbackground=self.CARD_COLOR,
+            font=self.BODY_FONT
+        )
+        style.configure(
+            "Treeview.Heading",
+            background=self.PRIMARY_COLOR,
+            foreground=self.CARD_COLOR,
+            font=self.LABEL_FONT,
+            relief="flat"
+        )
+        style.map(
+            "Treeview",
+            background=[("selected", self.ACCENT_COLOR)],
+            foreground=[("selected", self.TEXT_COLOR)]
+        )
+        style.map(
+            "Treeview.Heading",
+            background=[("active", self.SECONDARY_COLOR)]
+        )
     def run(self):
         self.root.mainloop()
