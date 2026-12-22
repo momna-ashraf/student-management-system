@@ -41,3 +41,46 @@ class StudentManagementSystem:
 
         return Student(*students[0])
 
+
+    def get_dashboard_statistics(self):
+        students = self.view_students()
+
+        total_students = len(students)
+
+
+        if total_students == 0:
+            return {
+                "total_students": 0,
+                "total_departments": 0,
+                "average_marks": 0,
+                "pass_rate": 0,
+                "passed_students": 0,
+                "failed_students": 0,
+                "highest_marks": None,
+                "lowest_marks": None
+            }
+
+        marks = [student.marks for student in students]
+
+        passed_students = sum(1 for mark in marks if mark >= 50)
+        failed_students = total_students - passed_students
+
+        total_departments = len({
+            student.department for student in students
+        })
+
+        average_marks = sum(marks) / total_students
+        pass_rate = (passed_students / total_students) * 100
+
+        return {
+            "total_students": total_students,
+            "total_departments": total_departments,
+            "average_marks": round(average_marks, 2),
+            "pass_rate": round(pass_rate, 2),
+            "passed_students": passed_students,
+            "failed_students": failed_students,
+            "highest_marks": max(marks),
+            "lowest_marks": min(marks)
+        }
+
+

@@ -87,19 +87,6 @@ class StudentManagementGUI:
             relheight=1
         )
 
-        tk.Label(
-            self.dashboard_page,
-            text="Welcome to Student Management System",
-            font=("Arial", 24, "bold"),
-            bg=self.BACKGROUND_COLOR
-        ).pack(pady=30)
-
-        tk.Label(
-            self.dashboard_page,
-            text="Manage your student records efficiently",
-            font=("Arial", 11),
-            bg=self.BACKGROUND_COLOR
-        ).pack(pady=10)
 
         # Manage Page
         self.manage_page = tk.Frame(
@@ -125,85 +112,169 @@ class StudentManagementGUI:
             relheight=1
         )
 
+
         # DASHBOARD LAYOUT
 
-        # Card Frame
+        # Dashboard Heading
+        tk.Label(
+            self.dashboard_page,
+            text="Welcome to Student Management System",
+            font=self.HEADING_FONT,
+            bg=self.BACKGROUND_COLOR,
+            fg=self.TEXT_COLOR
+        ).pack(pady=(25, 5))
+
+        tk.Label(
+            self.dashboard_page,
+            text="Manage your student records efficiently",
+            font=self.BODY_FONT,
+            bg=self.BACKGROUND_COLOR,
+            fg=self.SECONDARY_TEXT_COLOR
+        ).pack(pady=(0, 15))
+
+        # FOUR STATISTICS CARDS
         self.cards_frame = tk.Frame(
             self.dashboard_page,
             bg=self.BACKGROUND_COLOR
         )
-        self.cards_frame.pack(
-            anchor="center",
-            padx=10,
-            pady=10
-        )
+        self.cards_frame.pack(fill="x", padx=15, pady=10)
 
-        # Total no of Students Card
-        self.total_students_number_card = tk.Frame(
-            self.cards_frame,
-            bg=self.CARD_COLOR,
-            width=250,
-            height=140
-        )
-        self.total_students_number_card.pack(side="left", padx=10)
-        self.total_students_number_card.pack_propagate(False)
+        self.dashboard_stat_labels = {}
 
-        # Card Text
-        tk.Label(
-            self.total_students_number_card,
-            text="TOTAL STUDENTS",
-            bg=self.CARD_COLOR,
-            fg=self.SECONDARY_TEXT_COLOR,
-            font=("Arial", 11, "bold")
-        ).pack(pady=(20, 5))
+        card_details = [
+            ("TOTAL STUDENTS", "total_students"),
+            ("DEPARTMENTS", "total_departments"),
+            ("AVERAGE MARKS", "average_marks"),
+            ("PASS RATE", "pass_rate")
+        ]
 
-        self.total_students_label = tk.Label(
-            self.total_students_number_card,
-            text=str(self.get_total_students()),
-            bg=self.CARD_COLOR,
+        for title, key in card_details:
+
+            card = tk.Frame(
+                self.cards_frame,
+                bg=self.CARD_COLOR,
+                height=120
+            )
+            card.pack(
+                side="left",
+                fill="both",
+                expand=True,
+                padx=6
+            )
+            card.pack_propagate(False)
+
+            tk.Label(
+                card,
+                text=title,
+                bg=self.CARD_COLOR,
+                fg=self.SECONDARY_TEXT_COLOR,
+                font=self.LABEL_FONT
+            ).pack(pady=(20, 8))
+
+            value_label = tk.Label(
+                card,
+                text="0",
+                bg=self.CARD_COLOR,
+                fg=self.TEXT_COLOR,
+                font=("Arial", 24, "bold")
+            )
+            value_label.pack()
+
+            self.dashboard_stat_labels[key] = value_label
+
+        # ACADEMIC PERFORMANCE SECTION
+        self.performance_heading = tk.Label(
+            self.dashboard_page,
+            text="ACADEMIC PERFORMANCE",
+            font=self.SUBHEADING_FONT,
             fg=self.TEXT_COLOR,
-            font=("Arial", 28, "bold")
+            bg=self.BACKGROUND_COLOR
         )
-        self.total_students_label.pack()
-
-        # Total no of Department Card
-        self.total_departments_number_card = tk.Frame(
-            self.cards_frame,
-            bg=self.CARD_COLOR,
-            width=250,
-            height=140
+        self.performance_heading.pack(
+            anchor="w",
+            padx=30,
+            pady=(25, 10)
         )
-        self.total_departments_number_card.pack(side="left", padx=10)
-        self.total_departments_number_card.pack_propagate(False)
 
-        # Quick Actions Section
+        self.performance_frame = tk.Frame(
+            self.dashboard_page,
+            bg=self.CARD_COLOR
+        )
+        self.performance_frame.pack(
+            fill="x",
+            padx=30,
+            pady=5
+        )
+
+        self.performance_stat_labels = {}
+
+        performance_details = [
+            ("Passed Students", "passed_students"),
+            ("Failed Students", "failed_students"),
+            ("Highest Marks", "highest_marks"),
+            ("Lowest Marks", "lowest_marks")
+        ]
+
+        for title, key in performance_details:
+
+            item_frame = tk.Frame(
+                self.performance_frame,
+                bg=self.CARD_COLOR
+            )
+            item_frame.pack(
+                side="left",
+                fill="both",
+                expand=True,
+                padx=5,
+                pady=15
+            )
+
+            tk.Label(
+                item_frame,
+                text=title,
+                bg=self.CARD_COLOR,
+                fg=self.SECONDARY_TEXT_COLOR,
+                font=self.BODY_FONT
+            ).pack()
+
+            value_label = tk.Label(
+                item_frame,
+                text="0",
+                bg=self.CARD_COLOR,
+                fg=self.TEXT_COLOR,
+                font=self.SUBHEADING_FONT
+            )
+            value_label.pack(pady=5)
+
+            self.performance_stat_labels[key] = value_label
+
+        # QUICK ACTIONS
         self.quick_actions_heading = tk.Label(
             self.dashboard_page,
             text="QUICK ACTIONS",
-            font=("Arial", 16, "bold"),
+            font=self.SUBHEADING_FONT,
             fg=self.TEXT_COLOR,
             bg=self.BACKGROUND_COLOR
         )
         self.quick_actions_heading.pack(
             anchor="w",
             padx=30,
-            pady=(30, 15)
+            pady=(25, 10)
         )
 
-        # Quick Frame
         self.quick_actions_frame = tk.Frame(
             self.dashboard_page,
             bg=self.BACKGROUND_COLOR
         )
         self.quick_actions_frame.pack(fill="x", padx=30)
 
-        # Quick Action: Manage Student
+        # Manage Students Button
         self.quick_manage_student_button = tk.Button(
             self.quick_actions_frame,
             text="Manage Students",
             bg=self.PRIMARY_COLOR,
             fg=self.CARD_COLOR,
-            font=("Arial", 12, "bold"),
+            font=self.BUTTON_FONT,
             relief="flat",
             activebackground=self.ACCENT_COLOR,
             activeforeground=self.TEXT_COLOR,
@@ -213,6 +284,7 @@ class StudentManagementGUI:
             command=lambda: self.show_page(self.manage_page)
         )
         self.quick_manage_student_button.pack(side="left", padx=5)
+
         self.add_hover_effect(
             self.quick_manage_student_button,
             self.PRIMARY_COLOR,
@@ -221,13 +293,13 @@ class StudentManagementGUI:
             self.TEXT_COLOR
         )
 
-        # Quick Action: Add Student
+        # Add Student Button
         self.quick_add_student_button = tk.Button(
             self.quick_actions_frame,
             text="Add Student",
             bg=self.PRIMARY_COLOR,
             fg=self.CARD_COLOR,
-            font=("Arial", 12, "bold"),
+            font=self.BUTTON_FONT,
             relief="flat",
             activebackground=self.ACCENT_COLOR,
             activeforeground=self.TEXT_COLOR,
@@ -236,8 +308,8 @@ class StudentManagementGUI:
             height=2,
             command=lambda: self.show_page(self.add_page)
         )
-
         self.quick_add_student_button.pack(side="right", padx=5)
+
         self.add_hover_effect(
             self.quick_add_student_button,
             self.PRIMARY_COLOR,
@@ -246,23 +318,6 @@ class StudentManagementGUI:
             self.TEXT_COLOR
         )
 
-        # Card Text
-        tk.Label(
-            self.total_departments_number_card,
-            text="TOTAL DEPARTMENTS ",
-            bg=self.CARD_COLOR,
-            fg=self.SECONDARY_TEXT_COLOR,
-            font=("Arial", 11, "bold")
-        ).pack(pady=(20, 5))
-
-        self.total_departments_label = tk.Label(
-            self.total_departments_number_card,
-            text=str(self.get_total_departments()),
-            bg=self.CARD_COLOR,
-            fg=self.TEXT_COLOR,
-            font=("Arial", 28, "bold")
-        )
-        self.total_departments_label.pack()
 
         # --------------------------------------------------
         # MANAGE PAGE LAYOUT
@@ -960,16 +1015,9 @@ class StudentManagementGUI:
             fg=self.TEXT_COLOR
         )
 
-    def get_total_students(self):
-        student_list = self.system.view_students()
-        return len(student_list)
+        self.update_dashboard_statistics()
 
-    def get_total_departments(self):
-        students = self.system.view_students()
-        departments = set(
-            student.department for student in students
-        )
-        return len(departments)
+
 
     def load_students(self):
         students = self.system.view_students()
@@ -1026,14 +1074,7 @@ class StudentManagementGUI:
         except ValueError:
             return False, "Please enter a valid integer for the marks."
 
-    def update_dashboard_statistics(self):
-        self.total_students_label.config(
-            text=str(self.get_total_students())
-        )
 
-        self.total_departments_label.config(
-            text=str(self.get_total_departments())
-        )
 
     def show_message(self, message_type, message):
         if message_type == "Warning":
@@ -1072,6 +1113,49 @@ class StudentManagementGUI:
             highlightbackground=self.BORDER_COLOR,
             highlightcolor=self.SECONDARY_COLOR
         )
+
+
+    def update_dashboard_statistics(self):
+
+        statistics = self.system.get_dashboard_statistics()
+
+        # Update the four main cards
+        self.dashboard_stat_labels["total_students"].config(
+            text=str(statistics["total_students"])
+        )
+
+        self.dashboard_stat_labels["total_departments"].config(
+            text=str(statistics["total_departments"])
+        )
+
+        self.dashboard_stat_labels["average_marks"].config(
+            text=str(statistics["average_marks"])
+        )
+
+        self.dashboard_stat_labels["pass_rate"].config(
+            text=f'{statistics["pass_rate"]}%'
+        )
+
+        # Update academic performance
+        self.performance_stat_labels["passed_students"].config(
+            text=str(statistics["passed_students"])
+        )
+
+        self.performance_stat_labels["failed_students"].config(
+            text=str(statistics["failed_students"])
+        )
+
+        highest = statistics["highest_marks"]
+        lowest = statistics["lowest_marks"]
+
+        self.performance_stat_labels["highest_marks"].config(
+            text=str(highest) if highest is not None else "N/A"
+        )
+
+        self.performance_stat_labels["lowest_marks"].config(
+            text=str(lowest) if lowest is not None else "N/A"
+        )
+
 
     def style_treeview(self):
         style = ttk.Style()
